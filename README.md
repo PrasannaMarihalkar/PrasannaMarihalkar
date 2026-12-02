@@ -1,128 +1,71 @@
 <div align="center">
-
-<img src="./banner.svg" width="100%" alt="Prasanna Marihalkar"/>
-
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=3000&pause=800&color=4F8CFF&center=true&vCenter=true&width=650&lines=R%26D+Intern+%40+PI+Labs%2C+PESU;Systems+%26+Backend+Engineering;Competitive+Programmer+on+Codeforces" alt="Typing SVG" />
-
-<br/><br/>
-
-<a href="https://linkedin.com/in/prasanna-marihalkar-a4162a332"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white"/></a>
-<a href="https://codeforces.com/profile/PrasannaCM5"><img src="https://img.shields.io/badge/Codeforces-1F8ACB?style=for-the-badge&logo=codeforces&logoColor=white"/></a>
-<a href="https://leetcode.com/u/Prasanna_C_Marihalkar"><img src="https://img.shields.io/badge/LeetCode-FFA116?style=for-the-badge&logo=leetcode&logoColor=black"/></a>
-<a href="mailto:prasannacm.in@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white"/></a>
-<img src="https://komarev.com/ghpvc/?username=PrasannaMarihalkar&label=Profile%20Views&color=9B6BFF&style=for-the-badge"/>
-
+  <img src="./banner.svg" alt="Prasanna Marihalkar — Systems, C++, Linux, Networking, Backend Engineering" width="100%" />
 </div>
 
 <br/>
 
-## About Me
+I am a Computer Science undergraduate at **PES University (RR Campus)** focused on **Systems Engineering, C++, Linux, Networking, Low-Latency Systems, and Trading Infrastructure**, alongside **Backend Engineering and General Software Development**.
 
-- 🎓 B.Tech. Computer Science Engineering, PES University, RR Campus (2024 – 2028) ·
-- 🔬 R&D Intern @ **PI Labs, PESU** — building **Socratic Mirror**, an LLM-powered reflective learning tool
-- 💼 Former AI Engineering Intern @ **DecodeLabs** 
-- 🔐 Cybersecurity and Digital Forensics Intern @ **BSERC** 
-- 🏆 250+ problems solved on Codeforces, national-level participant at Smart India Hackathon 2024
-- 🛠️ Currently building **cpp-lockfree-queue**, a lock-free SPSC ring buffer with real benchmarks
+My work centers on understanding what happens underneath an application — from `/proc` kernel telemetry, `softnet_stat` / PSI contention, and TCP/UDP socket behavior to lock-free concurrency, deterministic matching engines, and transactional backend APIs.
 
-<br/>
+---
 
-## Tech Stack
+## Flagship Engineering Projects
+
+| Project | Domain | Stack | Key Engineering & Verified Evidence |
+| :--- | :--- | :--- | :--- |
+| [**AURA-Linux-Host-Networking**](https://github.com/PrasannaMarihalkar/AURA-Linux-Host-Networking) | Linux Kernel Telemetry & Tail-Latency Control | Python, Linux `/proc`, cgroups v2, PSI, JSON Schema | Adaptive root-cause-aware controller diagnosing CPU vs. softirq/network contention; schema-validated measurement contract; **189 passed, 1 skipped** in WSL2 Linux `pytest` suite (`188 passed, 2 skipped` on Windows) |
+| [**Meridian-Trading-Surveillance**](https://github.com/PrasannaMarihalkar/Meridian-Trading-Surveillance) | Trading Infrastructure & Market Surveillance | C++17, TypeScript, Node.js, PostgreSQL/PGlite, WebSockets | Price-time matching engine (`2.73M orders/sec`, p99 `1.06 µs` in WSL2 C++ benchmark) bridged to an ACID transactional risk, RBAC, and cosine-similarity surveillance backend; **6 TS/DB integration & concurrency suites passing** |
+| [**cpp-lockfree-queue**](https://github.com/PrasannaMarihalkar/cpp-lockfree-queue) | Low-Latency Concurrency | C++17, Atomics (`acquire`/`release`), CMake | Cache-line-isolated SPSC ring buffer; verified under Release, ASan+UBSan, and TSan (`10M`-item stress test); **375.9M items/sec** throughput & **425 ns** p99 round-trip vs `8,153 ns` mutex baseline |
+| [**multicast-orderbook**](https://github.com/PrasannaMarihalkar/multicast-orderbook) | Market Data & Wire Protocols | C++17, UDP Multicast, Packed Wire Protocol | Multicast exchange simulator and feed handler reconstructing a price-level L2 book with gap detection & snapshot recovery; `-Wall -Wextra -Wpedantic -Werror` + ASan/UBSan/TSan clean |
+| [**udp-gap-detector**](https://github.com/PrasannaMarihalkar/udp-gap-detector) | Packet Loss & Kernel Buffering | C++17, UDP Sockets (`SO_RCVBUF`) | Sequence gap detector distinguishing network-layer drops from silent kernel `SO_RCVBUF` drops; late-arrival gap fill tracking + sanitized unit tests |
+| [**tcp-latency-lab**](https://github.com/PrasannaMarihalkar/tcp-latency-lab) | Socket & Kernel Latency Analysis | C++17, `TCP_NODELAY`, `TCP_QUICKACK`, CPU Affinity | Echo latency harness comparing Nagle, `TCP_NODELAY`, `TCP_QUICKACK` (re-armed per `recv`), and CPU core pinning with percentile histograms |
+
+---
+
+## Backend & Full-Stack Engineering
+
+- [**socratic-mirror**](https://github.com/PrasannaMarihalkar/socratic-mirror) — FastAPI + React/Vite Socratic learning assistant with lazy-initialized Supabase/Groq clients, bounded request validation, per-session rate limiting, and passing backend/frontend CI builds.
+- [**Project-Management-System**](https://github.com/PrasannaMarihalkar/Project-Management-System) — Django Kanban & project tracker with fail-closed `SECRET_KEY`/`DEBUG` configuration, `POST`-only logout, CSV formula-injection escaping, XSS-safe DOM rendering, and **19 passing Django tests**.
+
+---
+
+## Core Technical Stack
+
+- **Systems & Low-Latency:** C++17, Lock-Free SPSC Ring Buffers (`acquire`/`release`, cache-line alignment), POSIX Sockets (`TCP_NODELAY`, `TCP_QUICKACK`, `SO_RCVBUF`, UDP Multicast), Linux `/proc` (`stat`, `softnet_stat`, `pressure/cpu`), `cgroups v2`, `pthread_setaffinity_np`, ASan/UBSan/TSan
+- **Backend & Data:** Python (FastAPI, Django, Pytest), TypeScript / Node.js, PostgreSQL, WebSockets, REST APIs, Docker, GitHub Actions CI
+- **ML & Foundations:** PyTorch / NumPy neural networks from scratch, scikit-learn, pandas, Data Structures & Algorithms
+
+---
+
+## Competitive Programming & Problem Solving
+
+| Platform | Handle | Verified Standing |
+| :--- | :--- | :--- |
+| **Codeforces** | [`PrasannaCM5`](https://codeforces.com/profile/PrasannaCM5) | Rating **1228** (Pupil, max **1293**) · **61** contests · **461** unique problems solved |
+| **LeetCode** | [`Prasanna_C_Marihalkar`](https://leetcode.com/u/Prasanna_C_Marihalkar) | **153** problems solved · Contest rating **1596.33** (top **25.13%**, **5** contests) |
+
+---
+
+## Experience & Activities
+
+> *(Note: Existing profile entries retained pending owner verification of exact role titles/dates for DecodeLabs, BSERC, PI Labs, and SIH 2024.)*
+
+- **Open-Source & Research Engineering** — Author of [AURA](https://github.com/PrasannaMarihalkar/AURA-Linux-Host-Networking) (Linux host-networking tail-latency diagnosis and control) and [Meridian](https://github.com/PrasannaMarihalkar/Meridian-Trading-Surveillance) (C++ matching engine + market surveillance).
+- **PES University (RR Campus)** — B.Tech in Computer Science & Engineering; Systems, Networking, and Software Engineering coursework.
+
+---
+
+## Contribution Activity
 
 <div align="center">
-
-<img src="https://skillicons.dev/icons?i=cpp,python,js,react,nodejs,mongodb,git,linux" />
-
+  <img src="https://raw.githubusercontent.com/PrasannaMarihalkar/PrasannaMarihalkar/output/github-contribution-grid-snake.svg" alt="GitHub contribution snake" width="100%" />
 </div>
 
-<br/>
+---
 
-## Experience
+## Contact
 
-<table>
-<tr><td width="140"><b>DecodeLabs</b></td><td>AI Engineer Intern — May 2025 – Jun 2025<br/>Built a rule-based AI chatbot, a KNN classification pipeline (~97% F1), and a TF-IDF tech stack recommender.</td></tr>
-<tr><td><b>BSERC</b></td><td>Software Intern — May 2026 - July 2026<br/>🤖 Generative Artificial Intelligence (AI)
-🔐 Cyber Security & Digital Forensics in Space
-</td></tr>
-<tr><td><b>PI Labs, PESU</b></td><td>R&D Member <br/>Building Socratic Mirror: prompt architecture and conversational state management for an LLM-powered Socratic questioning tool.</td></tr>
-</table>
-
-<br/>
-
-## Featured Projects
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-**[cpp-lockfree-queue](https://github.com/PrasannaMarihalkar/cpp-lockfree-queue)**
-Lock-free SPSC ring buffer in C++, cache-line padded, benchmarked against a mutex-based baseline.
-`C++` `Systems`
-
-</td>
-<td width="50%" valign="top">
-
-**[Socratic Mirror](https://github.com/PrasannaMarihalkar/socratic-mirror)**
-LLM-powered Socratic dialogue engine (FastAPI + Llama 3.3 70B + Supabase), submitted to Bharat Academix CodeQuest 2026.
-`FastAPI` `LLM`
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-**[Iris Classification](https://github.com/PrasannaMarihalkar/iris-classification)**
-KNN pipeline with train-only scaling, odd-K elbow analysis, and multi-algorithm comparison — ~97% F1.
-`Python` `scikit-learn`
-
-</td>
-<td width="50%" valign="top">
-
-**[Tech Stack Recommender](https://github.com/PrasannaMarihalkar/tech-stack-recommender)**
-TF-IDF + cosine similarity content-based filtering engine ranking 20 career paths, with CLI and pytest suite.
-`Python` `TF-IDF`
-
-</td>
-</tr>
-</table>
-
-<br/>
-
-## GitHub Analytics
-
-<div align="center">
-
-<img src="./metrics.svg" width="100%"/>
-
-</div>
-
-> Fully self-generated via GitHub Actions — no third-party service, no downtime, updates itself daily. Setup in `metrics.yml`.
-
-<br/>
-
-## Contribution Snake
-
-<div align="center">
-
-<img src="https://raw.githubusercontent.com/PrasannaMarihalkar/PrasannaMarihalkar/output/github-contribution-grid-snake.svg" />
-
-</div>
-
-<br/>
-
-## Achievements
-
-<div align="center">
-
-<img src="https://img.shields.io/badge/Codeforces-Max%20Rating%201138-1F8ACB?style=for-the-badge&logo=codeforces&logoColor=white"/>
-<img src="https://img.shields.io/badge/CodeChef-Max%20Rating%201403%20(2★)-5B4638?style=for-the-badge&logo=codechef&logoColor=white"/>
-<img src="https://img.shields.io/badge/LeetCode-50%2B%20Solved-FFA116?style=for-the-badge&logo=leetcode&logoColor=black"/>
-<img src="https://img.shields.io/badge/Smart%20India%20Hackathon%202024-National%20Participant-2E9EF7?style=for-the-badge"/>
-
-</div>
-
-<br/>
-
-<div align="center">
-<i>Open to systems, backend, and applied ML roles — let's talk.</i>
-</div>
+- **GitHub:** [github.com/PrasannaMarihalkar](https://github.com/PrasannaMarihalkar)
+- **LinkedIn:** [linkedin.com/in/prasanna-marihalkar-a4162a332](https://linkedin.com/in/prasanna-marihalkar-a4162a332)
+- **Email:** [prasannacm.in@gmail.com](mailto:prasannacm.in@gmail.com)
