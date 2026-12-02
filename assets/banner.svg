@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260" role="img" aria-label="Prasanna Marihalkar — Building Reliable, Performance-Oriented Systems: C++, Linux, Networking and Backend Engineering">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090D16"/>
+      <stop offset="60%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#0B1324"/>
+    </linearGradient>
+    <linearGradient id="rule" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="60%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#1E293B" stroke-width="0.7" opacity="0.5"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="260" rx="12" fill="url(#bg)" stroke="#1E293B" stroke-width="1.5"/>
+  <rect width="1200" height="260" rx="12" fill="url(#grid)"/>
+  <rect x="0" y="0" width="1200" height="4" rx="2" fill="url(#rule)"/>
+
+  <!-- Left: Primary Identity -->
+  <text x="56" y="64" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+        font-size="13" letter-spacing="2.4" fill="#38BDF8" font-weight="600">
+    SYSTEMS &amp; BACKEND ENGINEERING · C++ · LINUX · NETWORKING
+  </text>
+
+  <text x="56" y="118" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+        font-size="44" font-weight="700" fill="#F8FAFC" letter-spacing="-0.5">
+    Prasanna Marihalkar
+  </text>
+
+  <text x="56" y="156" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+        font-size="18" fill="#CBD5E1" font-weight="500">
+    Building reliable, performance-sensitive systems — from kernel telemetry to matching engines.
+  </text>
+
+  <line x1="56" y1="182" x2="730" y2="182" stroke="#1E293B" stroke-width="1.5"/>
+
+  <text x="56" y="214" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+        font-size="13" fill="#94A3B8">
+    PES University (RR Campus) · C++17/20 · POSIX Sockets · Lock-Free Concurrency · PostgreSQL
+  </text>
+
+  <!-- Right: Minimal Systems Boundary Diagram -->
+  <g transform="translate(800, 44)">
+    <rect x="0" y="0" width="344" height="172" rx="8" fill="#0B1120" stroke="#1E293B" stroke-width="1.2"/>
+    <text x="16" y="24" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#38BDF8" font-weight="600">
+      SYSTEM BOUNDARY FOCUS
+    </text>
+
+    <rect x="16" y="38" width="146" height="40" rx="5" fill="#111C33" stroke="#334155"/>
+    <text x="28" y="55" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#F8FAFC">User Space</text>
+    <text x="28" y="70" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#94A3B8">SPSC · Matching · API</text>
+
+    <rect x="182" y="38" width="146" height="40" rx="5" fill="#111C33" stroke="#334155"/>
+    <text x="194" y="55" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#F8FAFC">Linux Kernel</text>
+    <text x="194" y="70" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#94A3B8">TCP/UDP · /proc · cgroup</text>
+
+    <line x1="162" y1="58" x2="182" y2="58" stroke="#38BDF8" stroke-width="1.5"/>
+
+    <rect x="16" y="94" width="312" height="60" rx="5" fill="#0F172A" stroke="#1E293B"/>
+    <text x="28" y="116" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#34D399">
+      MEASURE → DIAGNOSE → VERIFY
+    </text>
+    <text x="28" y="136" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#CBD5E1">
+      p99/p99.9 Latency · ASan/UBSan/TSan · CI
+    </text>
+  </g>
+</svg>
