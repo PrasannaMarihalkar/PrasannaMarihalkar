@@ -15,7 +15,7 @@ My work centers on understanding what happens underneath an application — from
 | Project | Domain | Stack | Key Engineering & Verified Evidence |
 | :--- | :--- | :--- | :--- |
 | [**AURA-Linux-Host-Networking**](https://github.com/PrasannaMarihalkar/AURA-Linux-Host-Networking) | Linux Kernel Telemetry & Tail-Latency Control | Python, Linux `/proc`, cgroups v2, PSI, JSON Schema | Adaptive root-cause-aware controller diagnosing CPU vs. softirq/network contention; schema-validated measurement contract; **189 passed, 1 skipped** in WSL2 Linux `pytest` suite (`188 passed, 2 skipped` on Windows) |
-| [**Meridian-Trading-Surveillance**](https://github.com/PrasannaMarihalkar/Meridian-Trading-Surveillance) | Trading Infrastructure & Market Surveillance | C++17, TypeScript, Node.js, PostgreSQL/PGlite, WebSockets | Price-time matching engine (`2.73M orders/sec`, p99 `1.06 µs` in WSL2 C++ benchmark) bridged to an ACID transactional risk, RBAC, and cosine-similarity surveillance backend; **6 TS/DB integration & concurrency suites passing** |
+| [**Meridian-Trading-Surveillance**](https://github.com/PrasannaMarihalkar/Meridian-Trading-Surveillance) | Trading Infrastructure & Market Surveillance | C++20, TypeScript, Node.js, PostgreSQL/PGlite, WebSockets | Price-time matching engine (`2.81M orders/sec`, p99 `1.11 µs` in WSL2 C++ benchmark) bridged to an ACID transactional risk, RBAC, and cosine-similarity surveillance backend; **10/10 CI checks passing** (Native PG16, PGlite, C++ ASan/UBSan & IPC bridge) |
 | [**cpp-lockfree-queue**](https://github.com/PrasannaMarihalkar/cpp-lockfree-queue) | Low-Latency Concurrency | C++17, Atomics (`acquire`/`release`), CMake | Cache-line-isolated SPSC ring buffer; verified under Release, ASan+UBSan, and TSan (`10M`-item stress test); **375.9M items/sec** throughput & **425 ns** p99 round-trip vs `8,153 ns` mutex baseline |
 | [**multicast-orderbook**](https://github.com/PrasannaMarihalkar/multicast-orderbook) | Market Data & Wire Protocols | C++17, UDP Multicast, Packed Wire Protocol | Multicast exchange simulator and feed handler reconstructing a price-level L2 book with gap detection & snapshot recovery; `-Wall -Wextra -Wpedantic -Werror` + ASan/UBSan/TSan clean |
 | [**udp-gap-detector**](https://github.com/PrasannaMarihalkar/udp-gap-detector) | Packet Loss & Kernel Buffering | C++17, UDP Sockets (`SO_RCVBUF`) | Sequence gap detector distinguishing network-layer drops from silent kernel `SO_RCVBUF` drops; late-arrival gap fill tracking + sanitized unit tests |
@@ -32,7 +32,7 @@ My work centers on understanding what happens underneath an application — from
 
 ## Core Technical Stack
 
-- **Systems & Low-Latency:** C++17, Lock-Free SPSC Ring Buffers (`acquire`/`release`, cache-line alignment), POSIX Sockets (`TCP_NODELAY`, `TCP_QUICKACK`, `SO_RCVBUF`, UDP Multicast), Linux `/proc` (`stat`, `softnet_stat`, `pressure/cpu`), `cgroups v2`, `pthread_setaffinity_np`, ASan/UBSan/TSan
+- **Systems & Low-Latency:** C++17/C++20, Lock-Free SPSC Ring Buffers (`acquire`/`release`, cache-line alignment), POSIX Sockets (`TCP_NODELAY`, `TCP_QUICKACK`, `SO_RCVBUF`, UDP Multicast), Linux `/proc` (`stat`, `softnet_stat`, `pressure/cpu`), `cgroups v2`, `pthread_setaffinity_np`, ASan/UBSan/TSan
 - **Backend & Data:** Python (FastAPI, Django, Pytest), TypeScript / Node.js, PostgreSQL, WebSockets, REST APIs, Docker, GitHub Actions CI
 - **ML & Foundations:** PyTorch / NumPy neural networks from scratch, scikit-learn, pandas, Data Structures & Algorithms
 
@@ -49,9 +49,7 @@ My work centers on understanding what happens underneath an application — from
 
 ## Experience & Activities
 
-> *(Note: Existing profile entries retained pending owner verification of exact role titles/dates for DecodeLabs, BSERC, PI Labs, and SIH 2024.)*
-
-- **Open-Source & Research Engineering** — Author of [AURA](https://github.com/PrasannaMarihalkar/AURA-Linux-Host-Networking) (Linux host-networking tail-latency diagnosis and control) and [Meridian](https://github.com/PrasannaMarihalkar/Meridian-Trading-Surveillance) (C++ matching engine + market surveillance).
+- **Open-Source & Research Engineering** — Author of [AURA](https://github.com/PrasannaMarihalkar/AURA-Linux-Host-Networking) (Linux host-networking tail-latency diagnosis and control) and [Meridian](https://github.com/PrasannaMarihalkar/Meridian-Trading-Surveillance) (C++20 matching engine + market surveillance).
 - **PES University (RR Campus)** — B.Tech in Computer Science & Engineering; Systems, Networking, and Software Engineering coursework.
 
 ---
