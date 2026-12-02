@@ -33,7 +33,7 @@ Across my projects, I focus on building measurable systems, testing them under s
 - **Challenge Resolved:** Fixed Linux 5.x/6.x `/proc/net/softnet_stat` column-12 `cpu_id` parsing (which failed on multi-core hosts when reading column 11), enforced bounded-queue HTTP `503` backpressure *before* JSONL persistence to prevent duplicate records on retry, and surfaced `"failed"` rollback status accurately.
 - **Evidence:** **189 passed, 1 skipped** in WSL2 Linux `pytest` (`188 passed, 2 skipped` on Windows); **4/4** Python (`3.10`–`3.13`) GitHub Actions matrix jobs passing.
 - **Limitations:** Observe-only by default; active `cgroup v2` actuation requires a Linux host with cgroup v2 delegation and remains experimental outside controlled lab runs.
-- **Explore:** [Repository](https://github.com/PrasannaMarihalkar/AURA-Linux-Host-Networking) · [Experiment Methodology](https://github.com/PrasannaMarihalkar/AURA-Linux-Host-Networking/blob/main/docs/EXPERIMENT_METHODOLOGY.md) · [Actions CI](https://github.com/PrasannaMarihalkar/AURA-Linux-Host-Networking/actions)
+- **Explore:** [Repository](https://github.com/PrasannaMarihalkar/AURA-Linux-Host-Networking) · [Architecture &amp; Docs](https://github.com/PrasannaMarihalkar/AURA-Linux-Host-Networking/tree/main/docs) · [Actions CI](https://github.com/PrasannaMarihalkar/AURA-Linux-Host-Networking/actions)
 
 ---
 
