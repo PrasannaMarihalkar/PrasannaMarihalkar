@@ -1,69 +1,120 @@
 <div align="center">
-  <img src="./banner.svg" alt="Prasanna Marihalkar — Systems, C++, Linux, Networking, Backend Engineering" width="100%" />
+  <img src="./assets/banner.svg" alt="Prasanna Marihalkar — Systems and Backend Engineering: C++, Linux, Networking, and Low-Latency Systems" width="100%" />
 </div>
 
 <br/>
 
-I am a Computer Science undergraduate at **PES University (RR Campus)** focused on **Systems Engineering, C++, Linux, Networking, Low-Latency Systems, and Trading Infrastructure**, alongside **Backend Engineering and General Software Development**.
+**Prasanna Marihalkar** · **Systems &amp; Backend Engineering**  
+`C++` · `Linux` · `Networking` · `Low-Latency Systems` · `Backend Architecture`
 
-My work centers on understanding what happens underneath an application — from `/proc` kernel telemetry, `softnet_stat` / PSI contention, and TCP/UDP socket behavior to lock-free concurrency, deterministic matching engines, and transactional backend APIs.
+Building reliable, performance-sensitive software — from Linux kernel telemetry and POSIX socket benchmarks to lock-free concurrency and transactional backends.
 
----
-
-## Flagship Engineering Projects
-
-| Project | Domain | Stack | Key Engineering & Verified Evidence |
-| :--- | :--- | :--- | :--- |
-| [**AURA-Linux-Host-Networking**](https://github.com/PrasannaMarihalkar/AURA-Linux-Host-Networking) | Linux Kernel Telemetry & Tail-Latency Control | Python, Linux `/proc`, cgroups v2, PSI, JSON Schema | Adaptive root-cause-aware controller diagnosing CPU vs. softirq/network contention; schema-validated measurement contract; **189 passed, 1 skipped** in WSL2 Linux `pytest` suite (`188 passed, 2 skipped` on Windows) |
-| [**Meridian-Trading-Surveillance**](https://github.com/PrasannaMarihalkar/Meridian-Trading-Surveillance) | Trading Infrastructure & Market Surveillance | C++20, TypeScript, Node.js, PostgreSQL/PGlite, WebSockets | Price-time matching engine (`2.81M orders/sec`, p99 `1.11 µs` in WSL2 C++ benchmark) bridged to an ACID transactional risk, RBAC, and cosine-similarity surveillance backend; **10/10 CI checks passing** (Native PG16, PGlite, C++ ASan/UBSan & IPC bridge) |
-| [**cpp-lockfree-queue**](https://github.com/PrasannaMarihalkar/cpp-lockfree-queue) | Low-Latency Concurrency | C++17, Atomics (`acquire`/`release`), CMake | Cache-line-isolated SPSC ring buffer; verified under Release, ASan+UBSan, and TSan (`10M`-item stress test); **375.9M items/sec** throughput & **425 ns** p99 round-trip vs `8,153 ns` mutex baseline |
-| [**multicast-orderbook**](https://github.com/PrasannaMarihalkar/multicast-orderbook) | Market Data & Wire Protocols | C++17, UDP Multicast, Packed Wire Protocol | Multicast exchange simulator and feed handler reconstructing a price-level L2 book with gap detection & snapshot recovery; `-Wall -Wextra -Wpedantic -Werror` + ASan/UBSan/TSan clean |
-| [**udp-gap-detector**](https://github.com/PrasannaMarihalkar/udp-gap-detector) | Packet Loss & Kernel Buffering | C++17, UDP Sockets (`SO_RCVBUF`) | Sequence gap detector distinguishing network-layer drops from silent kernel `SO_RCVBUF` drops; late-arrival gap fill tracking + sanitized unit tests |
-| [**tcp-latency-lab**](https://github.com/PrasannaMarihalkar/tcp-latency-lab) | Socket & Kernel Latency Analysis | C++17, `TCP_NODELAY`, `TCP_QUICKACK`, CPU Affinity | Echo latency harness comparing Nagle, `TCP_NODELAY`, `TCP_QUICKACK` (re-armed per `recv`), and CPU core pinning with percentile histograms |
+[LinkedIn](https://linkedin.com/in/prasanna-marihalkar-a4162a332) · [GitHub](https://github.com/PrasannaMarihalkar) · [LeetCode](https://leetcode.com/u/Prasanna_C_Marihalkar) · [Codeforces](https://codeforces.com/profile/PrasannaCM5) · [Email](mailto:prasannacm.in@gmail.com)
 
 ---
 
-## Backend & Full-Stack Engineering
+## About
 
-- [**socratic-mirror**](https://github.com/PrasannaMarihalkar/socratic-mirror) — FastAPI + React/Vite Socratic learning assistant with lazy-initialized Supabase/Groq clients, bounded request validation, per-session rate limiting, and passing backend/frontend CI builds.
-- [**Project-Management-System**](https://github.com/PrasannaMarihalkar/Project-Management-System) — Django Kanban & project tracker with fail-closed `SECRET_KEY`/`DEBUG` configuration, `POST`-only logout, CSV formula-injection escaping, XSS-safe DOM rendering, and **19 passing Django tests**.
+I am a Computer Science undergraduate at **PES University (RR Campus)**. I enjoy working close to the system boundary — understanding how operating systems, kernel networking, concurrency, and memory layout govern real application tail latency and reliability.
 
----
-
-## Core Technical Stack
-
-- **Systems & Low-Latency:** C++17/C++20, Lock-Free SPSC Ring Buffers (`acquire`/`release`, cache-line alignment), POSIX Sockets (`TCP_NODELAY`, `TCP_QUICKACK`, `SO_RCVBUF`, UDP Multicast), Linux `/proc` (`stat`, `softnet_stat`, `pressure/cpu`), `cgroups v2`, `pthread_setaffinity_np`, ASan/UBSan/TSan
-- **Backend & Data:** Python (FastAPI, Django, Pytest), TypeScript / Node.js, PostgreSQL, WebSockets, REST APIs, Docker, GitHub Actions CI
-- **ML & Foundations:** PyTorch / NumPy neural networks from scratch, scikit-learn, pandas, Data Structures & Algorithms
+Across my projects, I focus on building measurable systems, testing them under sanitizers (`ASan`, `UBSan`, `TSan`) and multi-version CI, and verifying every performance or correctness claim with reproducible harnesses.
 
 ---
 
-## Competitive Programming & Problem Solving
+## Selected Engineering Work
 
-| Platform | Handle | Verified Standing |
-| :--- | :--- | :--- |
-| **Codeforces** | [`PrasannaCM5`](https://codeforces.com/profile/PrasannaCM5) | Rating **1228** (Pupil, max **1293**) · **61** contests · **461** unique problems solved |
-| **LeetCode** | [`Prasanna_C_Marihalkar`](https://leetcode.com/u/Prasanna_C_Marihalkar) | **153** problems solved · Contest rating **1596.33** (top **25.13%**, **5** contests) |
+### 1. [AURA — Linux Host Networking](https://github.com/PrasannaMarihalkar/AURA-Linux-Host-Networking) *(Academic Team Research Project)*
+
+<img src="./assets/arch-aura.svg" alt="AURA Linux Host Networking architecture diagram showing /proc telemetry, schema contract, root-cause diagnosis, and cgroup v2 actuation" width="100%" />
+
+- **Problem:** Networked services suffer tail-latency spikes from distinct root causes — CPU scheduling contention vs. kernel `softirq`/NAPI packet processing — where naive mitigation can worsen latency.
+- **Engineering (Personal Ownership):** Integrated the unified runtime daemon, HTTP ingestion server, monotonic freshness and `boot_id` validation, and telemetry/control hardening alongside teammate workload-client and cgroup/RPS modules.
+- **Architecture:** Collects `/proc/stat`, `/proc/pressure/cpu`, and `/proc/net/softnet_stat` telemetry under a JSON Schema Draft 2020-12 contract, classifies CPU contention vs. softirq pressure, and applies reversible `cgroup v2` `cpu.weight` adjustments only when freshness and allowlist guards pass.
+- **Challenge Resolved:** Fixed Linux 5.x/6.x `/proc/net/softnet_stat` column-12 `cpu_id` parsing (which failed on multi-core hosts when reading column 11), enforced bounded-queue HTTP `503` backpressure *before* JSONL persistence to prevent duplicate records on retry, and surfaced `"failed"` rollback status accurately.
+- **Evidence:** **189 passed, 1 skipped** in WSL2 Linux `pytest` (`188 passed, 2 skipped` on Windows); **4/4** Python (`3.10`–`3.13`) GitHub Actions matrix jobs passing.
+- **Limitations:** Observe-only by default; active `cgroup v2` actuation requires a Linux host with cgroup v2 delegation and remains experimental outside controlled lab runs.
+- **Explore:** [Repository](https://github.com/PrasannaMarihalkar/AURA-Linux-Host-Networking) · [Architecture &amp; Docs](https://github.com/PrasannaMarihalkar/AURA-Linux-Host-Networking/tree/main/docs) · [Actions CI](https://github.com/PrasannaMarihalkar/AURA-Linux-Host-Networking/actions)
 
 ---
 
-## Experience & Activities
+### 2. [MERIDIAN — Trading Infrastructure &amp; Market Surveillance](https://github.com/PrasannaMarihalkar/Meridian-Trading-Surveillance)
 
-- **Open-Source & Research Engineering** — Author of [AURA](https://github.com/PrasannaMarihalkar/AURA-Linux-Host-Networking) (Linux host-networking tail-latency diagnosis and control) and [Meridian](https://github.com/PrasannaMarihalkar/Meridian-Trading-Surveillance) (C++20 matching engine + market surveillance).
-- **PES University (RR Campus)** — B.Tech in Computer Science & Engineering; Systems, Networking, and Software Engineering coursework.
+<img src="./assets/arch-meridian.svg" alt="Meridian architecture diagram separating the standalone C++20 matching engine from the PostgreSQL-authoritative ledger and surveillance pipeline" width="100%" />
+
+- **Problem:** Electronic trading systems require deterministic price-time matching, atomic ledger accounting, pre-trade risk controls, and post-trade anomaly detection without sacrificing auditability.
+- **Engineering:** Built both a standalone C++20 price-time matching engine (with IPC bridge) and a full-stack TypeScript/Node.js + PostgreSQL execution, RBAC, and cosine-similarity surveillance platform *(simulated venue for engineering study, not a live exchange)*.
+- **Architecture:** Intentionally separates the **standalone C++20 matching engine** (`std::map` + `std::list` order book, `LIMIT`/`IOC`/`CANCEL`) from the **PostgreSQL-authoritative application path**, where row-level locks, database triggers, and `v_trade_blotter` enforce double-entry cash and position invariants.
+- **Challenge Resolved:** Fixed `int64_t` quantity overflow in the C++ CLI parser, fixed `IOC` frontend order payloads and `v_trade_blotter` `instrument_id` filtering, added RBAC enforcement on diagnostic routes, and rewrote the C++ benchmark harness with `std::chrono::steady_clock` and `std::mt19937_64` to eliminate deterministic bias.
+- **Evidence:** C++20 matching engine measured at **2,810,985 orders/sec** (`p50: 201 ns`, `p99: 1,110 ns` over 100k mixed `75% LIMIT / 15% IOC / 10% CANCEL` ops across 5 seeded instruments in WSL2); **10/10** GitHub Actions CI jobs green on `main` (Native PostgreSQL 16, PGlite, C++ ASan/UBSan, IPC bridge, TruffleHog secret scan).
+- **Limitations:** Single-node simulated venue; cross-process PostgreSQL isolation tests require native PostgreSQL (skipped under single-process PGlite).
+- **Explore:** [Repository](https://github.com/PrasannaMarihalkar/Meridian-Trading-Surveillance) · [Performance Report](https://github.com/PrasannaMarihalkar/Meridian-Trading-Surveillance/blob/main/docs/PERFORMANCE_REPORT.md) · [Actions CI](https://github.com/PrasannaMarihalkar/Meridian-Trading-Surveillance/actions)
 
 ---
 
-## Contribution Activity
+### 3. [C++17 Lock-Free SPSC Queue](https://github.com/PrasannaMarihalkar/cpp-lockfree-queue)
 
-<div align="center">
-  <img src="https://raw.githubusercontent.com/PrasannaMarihalkar/PrasannaMarihalkar/output/github-contribution-grid-snake.svg" alt="GitHub contribution snake" width="100%" />
-</div>
+<img src="./assets/arch-spsc.svg" alt="C++17 Lock-Free and Wait-Free SPSC Ring Buffer diagram showing 64-byte cache-line isolation and acquire/release memory ordering" width="100%" />
+
+- **Problem:** Mutex-protected queues suffer severe tail-latency spikes (`p99`/`p99.9`) under thread contention due to kernel lock contention and cache-line bouncing.
+- **Engineering:** Designed and benchmarked a header-only, zero-dependency C++17 single-producer single-consumer (SPSC) ring buffer against a `std::mutex` + `std::queue` baseline.
+- **Architecture:** Isolates `head_`, `tail_`, and shadow cache indices on separate 64-byte cache lines (`alignas(64)`), uses `memory_order_release`/`acquire` without CAS loops or `seq_cst` overhead, and enforces power-of-two capacity at compile time (`& kMask`). Non-blocking `try_push`/`try_pop` complete in bounded steps (wait-free).
+- **Challenge Resolved:** Fixed `~SPSCQueue()` object lifetime bugs for non-default-constructible/move-only types using `std::aligned_storage_t` and explicit `~T()` draining, and replaced `assert()` with an `NDEBUG`-safe `CHECK()` macro so Release builds still execute all assertions.
+- **Evidence:** **375.9M–468.9M items/sec** throughput vs. **7.8M–8.3M items/sec** mutex baseline in WSL2 (`g++ -O3 -DNDEBUG`); ping-pong round-trip **p99 `424–425 ns`** vs. **`8,153–10,669 ns`** mutex; **5/5** tests pass under Release, ASan+UBSan, and TSan.
+- **Limitations:** Strictly single-producer, single-consumer; unpinned WSL2 runs include occasional OS scheduler outliers in `max` latency.
+- **Explore:** [Repository](https://github.com/PrasannaMarihalkar/cpp-lockfree-queue) · [Raw Benchmark Output](https://github.com/PrasannaMarihalkar/cpp-lockfree-queue/blob/main/benchmark_output.txt) · [Actions CI](https://github.com/PrasannaMarihalkar/cpp-lockfree-queue/actions)
+
+---
+
+## Systems &amp; Networking Laboratory
+
+<img src="./assets/arch-networking-lab.svg" alt="Systems and Networking Laboratory overview covering udp-gap-detector, tcp-latency-lab, and multicast-orderbook" width="100%" />
+
+- **[`udp-gap-detector`](https://github.com/PrasannaMarihalkar/udp-gap-detector)** — Sequence-number gap detector distinguishing network-layer packet loss from silent kernel `SO_RCVBUF` drops; fixed `bind()` startup synchronization, wire vs. sequence-space loss accounting, late-fill `total_dropped_` decrementing, and `FLAG_LAST` straggler draining (**2/2** sanitized unit tests + `-Werror` CI green).
+- **[`tcp-latency-lab`](https://github.com/PrasannaMarihalkar/tcp-latency-lab)** — C++17 TCP echo latency harness measuring baseline Nagle, `TCP_NODELAY`, `TCP_QUICKACK` (re-armed per `recv`), and `pthread_setaffinity_np` CPU pinning (`P50: 64.8–79.8 µs`, `P99: 230.9–329.8 µs` on WSL2 loopback) with `EINTR` retries and empty-stats guards (**2/2** sanitized unit tests + `-Werror` CI green).
+- **[`multicast-orderbook`](https://github.com/PrasannaMarihalkar/multicast-orderbook)** — UDP multicast (`239.1.1.1:9901`) exchange simulator and L2 feed handler with gap detection and snapshot recovery; eliminated duplicate `seq_++` increments, padded `MsgHeader` to 24 bytes with `std::memcpy` decoding, and fixed packed-struct UBSan alignment errors (**2/2** unit tests under ASan/UBSan/TSan + `0` gaps in `./demo`, CI green).
+
+---
+
+## Backend &amp; Applied Engineering
+
+- **[`socratic-mirror`](https://github.com/PrasannaMarihalkar/socratic-mirror)** — FastAPI + React/Vite learning assistant using an 8-level Socratic prompting pipeline; hardened with lazy Settings/client initialization, bounded Pydantic schemas, per-session `429` rate limiting, and passing backend/frontend CI.
+- **[`Project-Management-System`](https://github.com/PrasannaMarihalkar/Project-Management-System)** *(Team Academic Project)* — Django Kanban tracker; security hardening update adds fail-closed `DEBUG`/`SECRET_KEY`, `POST`-only logout, CSV formula-injection escaping, XSS-safe DOM rendering, and **19 passing Django tests**.
+
+<details>
+<summary>AI / ML, Data &amp; QA Foundations (supporting coursework &amp; exploration)</summary>
+
+- [`neural-network-scratch`](https://github.com/PrasannaMarihalkar/neural-network-scratch) — NumPy neural network from scratch + PyTorch CNN on MNIST (with held-out validation split).
+- [`credit-card-fraud-detection`](https://github.com/PrasannaMarihalkar/credit-card-fraud-detection) — Imbalanced fraud classification pipeline (Logistic Regression, Random Forest, XGBoost, SMOTE, SHAP) with post-split `StandardScaler`.
+- [`stayease-hotel-booking-analysis`](https://github.com/PrasannaMarihalkar/stayease-hotel-booking-analysis) — Statistical EDA of 102k+ hotel bookings (`Antonio et al., 2019, CC BY 4.0`).
+- [`sdet-saucedemo-automation`](https://github.com/PrasannaMarihalkar/sdet-saucedemo-automation) — Python + Selenium + `pytest` Page Object Model suite with explicit `WebDriverWait` and green Chrome CI.
+
+</details>
+
+---
+
+## Technical Skills
+
+| Area | Demonstrated Through Projects &amp; CI |
+| :--- | :--- |
+| **Systems &amp; Languages** | `C++17` / `C++20`, `C`, `Python` |
+| **OS &amp; Networking** | Linux (`/proc`, `cgroups v2`, PSI), POSIX Sockets, `TCP_NODELAY`, `TCP_QUICKACK`, `SO_RCVBUF`, UDP Multicast, Lock-Free Concurrency |
+| **Backend &amp; Databases** | `Node.js`, `TypeScript`, `FastAPI`, `Django`, `PostgreSQL`, `REST APIs`, `WebSockets` |
+| **Tools &amp; Verification** | `Git`, `GitHub Actions`, `CMake`, `Docker`, `pytest`, `ASan`, `UBSan`, `TSan` |
+
+---
+
+## Education &amp; Competitive Programming
+
+- **PES University (RR Campus)** — B.Tech in Computer Science &amp; Engineering
+- **Codeforces ([`PrasannaCM5`](https://codeforces.com/profile/PrasannaCM5)):** Current Rating **1228** (Pupil) · Peak Rating **1293** · **461** unique problems solved (`61` contests)
+- **LeetCode ([`Prasanna_C_Marihalkar`](https://leetcode.com/u/Prasanna_C_Marihalkar)):** **153** problems solved (`C++`) · Contest Rating **1596** (`5` contests, Top **25.13%**)
 
 ---
 
 ## Contact
 
-- **GitHub:** [github.com/PrasannaMarihalkar](https://github.com/PrasannaMarihalkar)
+I am open to **Software Development Engineering, Backend Engineering, Systems/Infrastructure, C++/Networking, and Trading Infrastructure** internships.
+
 - **LinkedIn:** [linkedin.com/in/prasanna-marihalkar-a4162a332](https://linkedin.com/in/prasanna-marihalkar-a4162a332)
 - **Email:** [prasannacm.in@gmail.com](mailto:prasannacm.in@gmail.com)
+- **GitHub:** [github.com/PrasannaMarihalkar](https://github.com/PrasannaMarihalkar)

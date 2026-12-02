@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="210" viewBox="0 0 960 210" role="img" aria-label="Systems and Networking Laboratory: UDP Gap Detector, TCP Latency Lab, and Multicast Order Book">
+  <rect width="960" height="210" rx="10" fill="#0B1120" stroke="#334155" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#38BDF8" font-weight="700">
+    SYSTEMS &amp; NETWORKING LAB · POSIX SOCKETS · SANITIZED C++17
+  </text>
+
+  <rect x="28" y="54" width="286" height="132" rx="8" fill="#111C33" stroke="#334155"/>
+  <text x="44" y="80" font-family="-apple-system, sans-serif" font-size="16" font-weight="700" fill="#F8FAFC">udp-gap-detector</text>
+  <text x="44" y="106" font-family="ui-monospace, monospace" font-size="12.5" fill="#CBD5E1">Seq tracking &amp; late fills</text>
+  <text x="44" y="128" font-family="ui-monospace, monospace" font-size="12.5" fill="#34D399">SO_RCVBUF vs injected loss</text>
+  <text x="44" y="150" font-family="ui-monospace, monospace" font-size="12" fill="#94A3B8">bind() sync · FLAG_LAST drain</text>
+  <text x="44" y="172" font-family="ui-monospace, monospace" font-size="12" fill="#38BDF8">2/2 tests · ASan/UBSan CI</text>
+
+  <rect x="337" y="54" width="286" height="132" rx="8" fill="#111C33" stroke="#334155"/>
+  <text x="353" y="80" font-family="-apple-system, sans-serif" font-size="16" font-weight="700" fill="#F8FAFC">tcp-latency-lab</text>
+  <text x="353" y="106" font-family="ui-monospace, monospace" font-size="12.5" fill="#CBD5E1">TCP_NODELAY · QUICKACK</text>
+  <text x="353" y="128" font-family="ui-monospace, monospace" font-size="12.5" fill="#34D399">CPU affinity pinning</text>
+  <text x="353" y="150" font-family="ui-monospace, monospace" font-size="12" fill="#94A3B8">P50 64.8 µs · P99 230.9 µs</text>
+  <text x="353" y="172" font-family="ui-monospace, monospace" font-size="12" fill="#38BDF8">2/2 tests · ASan/UBSan CI</text>
+
+  <rect x="646" y="54" width="286" height="132" rx="8" fill="#111C33" stroke="#334155"/>
+  <text x="662" y="80" font-family="-apple-system, sans-serif" font-size="16" font-weight="700" fill="#F8FAFC">multicast-orderbook</text>
+  <text x="662" y="106" font-family="ui-monospace, monospace" font-size="12.5" fill="#CBD5E1">239.1.1.1:9901 L2 feed</text>
+  <text x="662" y="128" font-family="ui-monospace, monospace" font-size="12.5" fill="#34D399">Gap + snapshot recovery</text>
+  <text x="662" y="150" font-family="ui-monospace, monospace" font-size="12" fill="#94A3B8">24B header · memcpy decode</text>
+  <text x="662" y="172" font-family="ui-monospace, monospace" font-size="12" fill="#38BDF8">2/2 tests · ASan/UBSan/TSan</text>
+</svg>

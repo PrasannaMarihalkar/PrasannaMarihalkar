@@ -1,57 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="240" viewBox="0 0 1200 240" role="img" aria-label="Prasanna Marihalkar — Systems, C++, Linux, Networking, Backend Engineering">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="250" viewBox="0 0 1200 250" role="img" aria-label="Prasanna Marihalkar — Systems and Backend Engineering: C++, Linux, Networking, and Low-Latency Systems">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0A101D"/>
-      <stop offset="55%" stop-color="#11192C"/>
-      <stop offset="100%" stop-color="#0D1526"/>
+      <stop offset="0%" stop-color="#090D16"/>
+      <stop offset="65%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#0B1324"/>
     </linearGradient>
-    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+    <linearGradient id="rule" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#06B6D4"/>
-      <stop offset="100%" stop-color="#38BDF8"/>
+      <stop offset="60%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0F172A"/>
     </linearGradient>
     <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1E293B" stroke-width="0.75" opacity="0.55"/>
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1E293B" stroke-width="0.75" opacity="0.5"/>
     </pattern>
   </defs>
 
-  <rect width="1200" height="240" rx="12" fill="url(#bg)"/>
-  <rect width="1200" height="240" rx="12" fill="url(#grid)"/>
-  <rect x="0" y="0" width="1200" height="4" rx="2" fill="url(#accent)"/>
+  <rect width="1200" height="250" rx="12" fill="url(#bg)" stroke="#334155" stroke-width="1.5"/>
+  <rect width="1200" height="250" rx="12" fill="url(#grid)"/>
+  <rect x="0" y="0" width="1200" height="4" rx="2" fill="url(#rule)"/>
 
-  <!-- Subtle systems telemetry accent -->
-  <polyline points="820,165 860,165 878,125 896,178 914,142 932,165 980,165 996,105 1012,185 1028,150 1044,165 1130,165"
-            fill="none" stroke="#06B6D4" stroke-width="2" opacity="0.35"/>
-
-  <text x="56" y="76" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
-        font-size="14" letter-spacing="2.2" fill="#38BDF8" font-weight="600">
-    SYSTEMS ENGINEERING · C++17 · LINUX NETWORKING · BACKEND INFRASTRUCTURE
+  <text x="56" y="64" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+        font-size="15" letter-spacing="2.2" fill="#38BDF8" font-weight="700">
+    SYSTEMS &amp; BACKEND ENGINEERING · C++ · LINUX · NETWORKING
   </text>
 
-  <text x="56" y="128" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
-        font-size="44" font-weight="700" fill="#F8FAFC">
+  <text x="56" y="124" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+        font-size="50" font-weight="700" fill="#F8FAFC" letter-spacing="-0.6">
     Prasanna Marihalkar
   </text>
 
   <text x="56" y="166" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
-        font-size="18" fill="#94A3B8">
-    CS Undergraduate @ PES University · Low-Latency Systems, Kernel Telemetry &amp; Production Backends
+        font-size="21" fill="#CBD5E1" font-weight="500">
+    Kernel Telemetry · POSIX Sockets · Lock-Free Concurrency · PostgreSQL Backends
   </text>
 
-  <rect x="56" y="190" width="210" height="26" rx="5" fill="#0F172A" stroke="#1E293B"/>
-  <text x="68" y="207" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-        font-size="12" fill="#E2E8F0">
-    AURA · Meridian · SPSC/UDP/TCP
-  </text>
+  <line x1="56" y1="190" x2="1144" y2="190" stroke="#1E293B" stroke-width="1.5"/>
 
-  <rect x="278" y="190" width="206" height="26" rx="5" fill="#0F172A" stroke="#1E293B"/>
-  <text x="290" y="207" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-        font-size="12" fill="#E2E8F0">
-    C++17 · Python · TypeScript
-  </text>
-
-  <rect x="496" y="190" width="206" height="26" rx="5" fill="#0F172A" stroke="#1E293B"/>
-  <text x="508" y="207" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-        font-size="12" fill="#38BDF8">
-    github.com/PrasannaMarihalkar
+  <text x="56" y="220" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+        font-size="14" fill="#94A3B8">
+    PES University (RR Campus) · Measure → Diagnose → Verify (ASan / UBSan / TSan / CI)
   </text>
 </svg>
