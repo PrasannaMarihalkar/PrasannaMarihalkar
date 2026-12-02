@@ -1,34 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-label="C++17 Lock-Free SPSC Ring Buffer architecture with 64-byte cache-line isolation and acquire/release memory ordering">
-  <rect width="960" height="200" rx="10" fill="#0B1120" stroke="#1E293B" stroke-width="1.5"/>
-  <text x="24" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#38BDF8" font-weight="600">
-    CPP-LOCKFREE-QUEUE · WAIT-FREE SPSC RING BUFFER (C++17 ATOMICS)
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="220" viewBox="0 0 960 220" role="img" aria-label="C++17 Lock-Free and Wait-Free SPSC Ring Buffer with 64-byte cache-line isolation and acquire/release memory ordering">
+  <rect width="960" height="220" rx="10" fill="#0B1120" stroke="#334155" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#38BDF8" font-weight="700">
+    CPP-LOCKFREE-QUEUE · WAIT-FREE TRY_PUSH/POP SPSC RING BUFFER (C++17)
   </text>
 
-  <!-- Producer -->
-  <rect x="24" y="48" width="240" height="122" rx="8" fill="#111C33" stroke="#334155"/>
-  <text x="38" y="72" font-family="-apple-system, sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">Producer Thread</text>
-  <text x="38" y="94" font-family="ui-monospace, monospace" font-size="11" fill="#34D399">alignas(64) head_</text>
-  <text x="38" y="112" font-family="ui-monospace, monospace" font-size="11" fill="#94A3B8">alignas(64) cached_tail_</text>
-  <text x="38" y="132" font-family="ui-monospace, monospace" font-size="11" fill="#38BDF8">store(release) on push</text>
-  <text x="38" y="154" font-family="ui-monospace, monospace" font-size="10" fill="#CBD5E1">No CAS · Zero false sharing</text>
+  <rect x="28" y="54" width="272" height="140" rx="8" fill="#111C33" stroke="#334155"/>
+  <text x="44" y="80" font-family="-apple-system, sans-serif" font-size="16" font-weight="700" fill="#F8FAFC">Producer Core</text>
+  <text x="44" y="106" font-family="ui-monospace, monospace" font-size="13" fill="#34D399">alignas(64) head_</text>
+  <text x="44" y="128" font-family="ui-monospace, monospace" font-size="13" fill="#CBD5E1">alignas(64) cached_tail_</text>
+  <text x="44" y="152" font-family="ui-monospace, monospace" font-size="13" fill="#38BDF8">store(release) on push</text>
+  <text x="44" y="176" font-family="ui-monospace, monospace" font-size="12" fill="#94A3B8">No CAS · Zero false sharing</text>
 
-  <line x1="264" y1="109" x2="300" y2="109" stroke="#38BDF8" stroke-width="2"/>
+  <line x1="300" y1="124" x2="328" y2="124" stroke="#38BDF8" stroke-width="2.5"/>
 
-  <!-- Ring Buffer -->
-  <rect x="300" y="48" width="360" height="122" rx="8" fill="#111C33" stroke="#334155"/>
-  <text x="316" y="72" font-family="-apple-system, sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">Power-of-2 Ring Buffer</text>
-  <text x="316" y="94" font-family="ui-monospace, monospace" font-size="11" fill="#94A3B8">std::aligned_storage_t&lt;sizeof(T)&gt;</text>
-  <text x="316" y="112" font-family="ui-monospace, monospace" font-size="11" fill="#94A3B8">Bitmask wraparound (&amp; kMask)</text>
-  <text x="316" y="132" font-family="ui-monospace, monospace" font-size="11" fill="#F59E0B">1 sentinel slot (empty vs full)</text>
-  <text x="316" y="154" font-family="ui-monospace, monospace" font-size="10" fill="#34D399">375.9M items/s · p99 425 ns (WSL2)</text>
+  <rect x="328" y="54" width="304" height="140" rx="8" fill="#111C33" stroke="#334155"/>
+  <text x="344" y="80" font-family="-apple-system, sans-serif" font-size="16" font-weight="700" fill="#F8FAFC">Power-of-2 Storage</text>
+  <text x="344" y="106" font-family="ui-monospace, monospace" font-size="13" fill="#CBD5E1">aligned_storage_t · &amp; kMask</text>
+  <text x="344" y="128" font-family="ui-monospace, monospace" font-size="13" fill="#F59E0B">1 sentinel slot (empty/full)</text>
+  <text x="344" y="152" font-family="ui-monospace, monospace" font-size="13" fill="#34D399">375.9–468.9M items/s</text>
+  <text x="344" y="176" font-family="ui-monospace, monospace" font-size="12" fill="#94A3B8">p99 424 ns vs 8,153 ns mutex</text>
 
-  <line x1="660" y1="109" x2="696" y2="109" stroke="#38BDF8" stroke-width="2"/>
+  <line x1="632" y1="124" x2="660" y2="124" stroke="#38BDF8" stroke-width="2.5"/>
 
-  <!-- Consumer -->
-  <rect x="696" y="48" width="240" height="122" rx="8" fill="#111C33" stroke="#334155"/>
-  <text x="710" y="72" font-family="-apple-system, sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">Consumer Thread</text>
-  <text x="710" y="94" font-family="ui-monospace, monospace" font-size="11" fill="#34D399">alignas(64) tail_</text>
-  <text x="710" y="112" font-family="ui-monospace, monospace" font-size="11" fill="#94A3B8">alignas(64) cached_head_</text>
-  <text x="710" y="132" font-family="ui-monospace, monospace" font-size="11" fill="#38BDF8">load(acquire) on pop</text>
-  <text x="710" y="154" font-family="ui-monospace, monospace" font-size="10" fill="#CBD5E1">ASan + UBSan + TSan clean</text>
+  <rect x="660" y="54" width="272" height="140" rx="8" fill="#111C33" stroke="#334155"/>
+  <text x="676" y="80" font-family="-apple-system, sans-serif" font-size="16" font-weight="700" fill="#F8FAFC">Consumer Core</text>
+  <text x="676" y="106" font-family="ui-monospace, monospace" font-size="13" fill="#34D399">alignas(64) tail_</text>
+  <text x="676" y="128" font-family="ui-monospace, monospace" font-size="13" fill="#CBD5E1">alignas(64) cached_head_</text>
+  <text x="676" y="152" font-family="ui-monospace, monospace" font-size="13" fill="#38BDF8">load(acquire) on pop</text>
+  <text x="676" y="176" font-family="ui-monospace, monospace" font-size="12" fill="#94A3B8">ASan + UBSan + TSan clean</text>
 </svg>

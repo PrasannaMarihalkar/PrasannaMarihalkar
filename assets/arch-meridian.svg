@@ -1,35 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="225" viewBox="0 0 960 225" role="img" aria-label="Meridian Trading and Surveillance Architecture separating standalone C++20 matching engine from PostgreSQL-authoritative execution">
-  <rect width="960" height="225" rx="10" fill="#0B1120" stroke="#1E293B" stroke-width="1.5"/>
-  <text x="24" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#38BDF8" font-weight="600">
-    MERIDIAN ARCHITECTURE · C++20 MATCHING ENGINE &amp; POSTGRESQL-AUTHORITATIVE LEDGER
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="250" viewBox="0 0 960 250" role="img" aria-label="Meridian architecture diagram separating the standalone C++20 matching engine from the PostgreSQL-authoritative ledger and surveillance pipeline">
+  <rect width="960" height="250" rx="10" fill="#0B1120" stroke="#334155" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#38BDF8" font-weight="700">
+    MERIDIAN · C++20 MATCHING ENGINE &amp; POSTGRESQL-AUTHORITATIVE LEDGER
   </text>
 
   <!-- Top Track: Standalone C++20 Engine -->
-  <rect x="24" y="48" width="912" height="68" rx="8" fill="#111C33" stroke="#334155"/>
-  <text x="40" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#34D399">
-    Standalone C++20 Matching Engine (IPC / Benchmark Path)
+  <rect x="28" y="52" width="904" height="74" rx="8" fill="#111C33" stroke="#334155"/>
+  <text x="46" y="78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#34D399">
+    Standalone C++20 Matching Engine (IPC Bridge &amp; Benchmark Path)
   </text>
-  <text x="40" y="92" font-family="ui-monospace, monospace" font-size="11.5" fill="#CBD5E1">
-    std::map + std::list Price-Time Book · LIMIT / IOC / CANCEL · 2,810,985 orders/sec · p50 201 ns · p99 1,110 ns (WSL2)
+  <text x="46" y="106" font-family="ui-monospace, monospace" font-size="13" fill="#E2E8F0">
+    std::map + std::list book · 100k mixed LIMIT/IOC/CANCEL · 2.81M ops/s · p50 201 ns · p99 1,110 ns (WSL2)
   </text>
 
   <!-- Bottom Track: Authoritative App Path -->
-  <rect x="24" y="130" width="215" height="76" rx="8" fill="#111C33" stroke="#334155"/>
-  <text x="38" y="152" font-family="-apple-system, sans-serif" font-size="13" font-weight="700" fill="#F8FAFC">React Terminal &amp; API</text>
-  <text x="38" y="172" font-family="ui-monospace, monospace" font-size="10.5" fill="#94A3B8">JWT + RBAC · Idempotency</text>
-  <text x="38" y="190" font-family="ui-monospace, monospace" font-size="10.5" fill="#94A3B8">Pre-trade risk &amp; collar</text>
+  <rect x="28" y="142" width="280" height="86" rx="8" fill="#111C33" stroke="#334155"/>
+  <text x="44" y="168" font-family="-apple-system, sans-serif" font-size="15" font-weight="700" fill="#F8FAFC">API &amp; Risk Collar</text>
+  <text x="44" y="192" font-family="ui-monospace, monospace" font-size="12.5" fill="#CBD5E1">Node/TS · JWT + RBAC</text>
+  <text x="44" y="212" font-family="ui-monospace, monospace" font-size="12.5" fill="#94A3B8">Idempotency + 5% collar</text>
 
-  <line x1="239" y1="168" x2="269" y2="168" stroke="#38BDF8" stroke-width="2"/>
+  <line x1="308" y1="185" x2="340" y2="185" stroke="#38BDF8" stroke-width="2.5"/>
 
-  <rect x="269" y="130" width="320" height="76" rx="8" fill="#111C33" stroke="#334155"/>
-  <text x="283" y="152" font-family="-apple-system, sans-serif" font-size="13" font-weight="700" fill="#F8FAFC">Authoritative PostgreSQL Ledger</text>
-  <text x="283" y="172" font-family="ui-monospace, monospace" font-size="10.5" fill="#94A3B8">Row-level locks · Double-entry cash</text>
-  <text x="283" y="190" font-family="ui-monospace, monospace" font-size="10.5" fill="#34D399">Triggers + v_trade_blotter · PG16 &amp; PGlite</text>
+  <rect x="340" y="142" width="280" height="86" rx="8" fill="#111C33" stroke="#334155"/>
+  <text x="356" y="168" font-family="-apple-system, sans-serif" font-size="15" font-weight="700" fill="#F8FAFC">PostgreSQL Ledger</text>
+  <text x="356" y="192" font-family="ui-monospace, monospace" font-size="12.5" fill="#CBD5E1">Row locks · ACID fills</text>
+  <text x="356" y="212" font-family="ui-monospace, monospace" font-size="12.5" fill="#34D399">Triggers · PG16 &amp; PGlite</text>
 
-  <line x1="589" y1="168" x2="619" y2="168" stroke="#38BDF8" stroke-width="2"/>
+  <line x1="620" y1="185" x2="652" y2="185" stroke="#38BDF8" stroke-width="2.5"/>
 
-  <rect x="619" y="130" width="317" height="76" rx="8" fill="#111C33" stroke="#334155"/>
-  <text x="633" y="152" font-family="-apple-system, sans-serif" font-size="13" font-weight="700" fill="#F8FAFC">Surveillance &amp; WebSocket Alerts</text>
-  <text x="633" y="172" font-family="ui-monospace, monospace" font-size="10.5" fill="#94A3B8">Cosine vector pattern matching</text>
-  <text x="633" y="190" font-family="ui-monospace, monospace" font-size="10.5" fill="#38BDF8">10/10 CI jobs green (incl. IPC bridge)</text>
+  <rect x="652" y="142" width="280" height="86" rx="8" fill="#111C33" stroke="#334155"/>
+  <text x="668" y="168" font-family="-apple-system, sans-serif" font-size="15" font-weight="700" fill="#F8FAFC">Surveillance &amp; WS</text>
+  <text x="668" y="192" font-family="ui-monospace, monospace" font-size="12.5" fill="#CBD5E1">Cosine vector scoring</text>
+  <text x="668" y="212" font-family="ui-monospace, monospace" font-size="12.5" fill="#38BDF8">10/10 CI jobs green</text>
 </svg>
